@@ -122,7 +122,7 @@ export const agencySchema = new schema.Entity(
                 clickId,
                 text,
                 title,
-                logo: `https://www.otpusk.com/logos/${logo}`,
+                logo: `https://pro.otpusk.com/logos/${logo}`,
                 opearator,
                 website,
                 gift: giftText && {
