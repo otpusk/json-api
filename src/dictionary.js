@@ -1,5 +1,6 @@
 // Instruments
 import { FOODS, CURRENCIES, TRANSPORTS, DEPARTURE_CITIES, OPERATORS } from './static';
+import { ENDPOINTS } from './config';
 
 /**
  * Get noun for numeral
@@ -195,7 +196,7 @@ export const createOtpuskClickUrl = (regionId, agency, hotel, offer, tourists) =
         tr: offer.tourId,
     };
 
-    return `/go/${hotel.id}_${agency.adId}?${convertObjectToUrlFormData(params)}`;
+    return `${ENDPOINTS.agencyClick}/${hotel.id}_${agency.adId}?${convertObjectToUrlFormData(params)}`;
 };
 
 export const getNounForCommonNumerals = (number, noun) => {
