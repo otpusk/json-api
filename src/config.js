@@ -8,6 +8,7 @@ const apiHostFromCookie = Cookies.get('api-host');
 const API_HOST = 'https://api.otpusk.com/api/';
 const API = apiHostFromCookie || `${API_HOST}${API_VERSION}`;
 const TURPRAVDA = 'https://www.turpravda.com';
+const PRO_OTPUSK_API = 'https://pro.otpusk.com/api';
 
 export const ENDPOINTS = {
     static:        `${API}/tours/static`,
@@ -17,7 +18,8 @@ export const ENDPOINTS = {
     hotel:         `${API}/tours/hotel`,
     hotels:        `${API}/tours/hotels`,
     services:      `${API}/tours/services`,
-    agencies:      `${API}/tours/agency`,
+    agencies:      `${PRO_OTPUSK_API}/tours/agency`,
+    agencyClick:   `${PRO_OTPUSK_API}/go`,
     regions:       `${API}/tours/regions`,
     suggests:      `${API}/tours/suggests`,
     dates:         `${API}/tours/dates`,
