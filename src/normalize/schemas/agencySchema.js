@@ -12,17 +12,17 @@ const PHONE_URL = 'tel:+';
 
 const getPhoneDigits = (number) => number.replace(/\D/g, '');
 
-const buildTelegramUrl = (telegram) => {
+export const buildTelegramUrl = (telegram) => {
     const username = telegram && telegram.trim().replace(/^@/, '');
 
     return username ? `${TELEGRAM_URL}${username}` : null;
 };
 
-const buildWhatsAppUrl = (number, whatsapp) => whatsapp && number ? `${WHATSAPP_URL}${getPhoneDigits(number)}` : null;
+export const buildWhatsAppUrl = (number, whatsapp) => whatsapp && number ? `${WHATSAPP_URL}${getPhoneDigits(number)}` : null;
 
-const buildViberUrl = (number, viber) => viber && number ? `${VIBER_URL}${getPhoneDigits(number)}` : null;
+export const buildViberUrl = (number, viber) => viber && number ? `${VIBER_URL}${getPhoneDigits(number)}` : null;
 
-const buildPhoneUrl = (number) => number ? `${PHONE_URL}${getPhoneDigits(number)}` : null;
+export const buildPhoneUrl = (number) => number ? `${PHONE_URL}${getPhoneDigits(number)}` : null;
 
 const buildPhone = (number, viber, whatsapp) => ({
     number,
