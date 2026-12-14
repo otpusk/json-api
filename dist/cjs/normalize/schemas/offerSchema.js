@@ -7,6 +7,7 @@ exports.offerSchema = void 0;
 var _normalizr = require("normalizr");
 var _normalizers = require("../normalizers");
 var _parsers = require("../parsers");
+var _static = require("../../static");
 const applyTimeZoneToOfferUpdateTime = updateTime => (0, _normalizers.applyTimeZoneToDate)(updateTime, 'YYYY-MM-DD HH:mm:ss');
 const offerSchema = exports.offerSchema = new _normalizr.schema.Entity('offer', {}, {
   idAttribute: _ref => {
@@ -67,7 +68,7 @@ const offerSchema = exports.offerSchema = new _normalizr.schema.Entity('offer', 
 
     /* travel insurance for TPG */
     if (operator === 2700) {
-      tourOptions.push('travelinsurance');
+      tourOptions.push(_static.TOUR_OPTIONS.TRAVEL_INSURANCE);
     }
     const promo = (0, _parsers.parsePromo)(promoValue);
     const [hash] = bronURL ? bronURL.split('|') : [null];

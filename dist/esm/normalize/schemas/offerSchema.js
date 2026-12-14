@@ -1,6 +1,7 @@
 import { schema } from 'normalizr';
 import { applyTimeZoneToDate, excludeRequirementTourOptions, normalizeRequiremenets } from '../normalizers';
 import { parseOfferPrice, parseFlights, parseDiscountPrice, parsePromo, parseChildrenAges, parsePeople, parseSubOperator, extractBookingData, scheduleOfBookingPaymentsMapper, extractExternalOperatorData } from '../parsers';
+import { TOUR_OPTIONS } from '../../static';
 const applyTimeZoneToOfferUpdateTime = updateTime => applyTimeZoneToDate(updateTime, 'YYYY-MM-DD HH:mm:ss');
 export const offerSchema = new schema.Entity('offer', {}, {
   idAttribute: _ref => {
@@ -61,7 +62,7 @@ export const offerSchema = new schema.Entity('offer', {}, {
 
     /* travel insurance for TPG */
     if (operator === 2700) {
-      tourOptions.push('travelinsurance');
+      tourOptions.push(TOUR_OPTIONS.TRAVEL_INSURANCE);
     }
     const promo = parsePromo(promoValue);
     const [hash] = bronURL ? bronURL.split('|') : [null];

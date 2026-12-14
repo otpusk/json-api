@@ -424,5 +424,6 @@ export const TOUR_OPTIONS = {
   EXCURSION: 'excursion',
   PRESTIGE: 'prestige',
   ELSE: 'else',
-  NO_TRANSFER: 'notransfer'
+  NO_TRANSFER: 'notransfer',
+  TRAVEL_INSURANCE: 'travelinsurance'
 };
