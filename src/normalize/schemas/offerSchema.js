@@ -13,6 +13,7 @@ import {
     scheduleOfBookingPaymentsMapper,
     extractExternalOperatorData
 } from '../parsers';
+import { TOUR_OPTIONS } from '../../static';
 
 const applyTimeZoneToOfferUpdateTime = (updateTime) => applyTimeZoneToDate(
     updateTime,
@@ -76,7 +77,7 @@ export const offerSchema = new schema.Entity(
 
             /* travel insurance for TPG */
             if (operator === 2700) {
-                tourOptions.push('travelinsurance');
+                tourOptions.push(TOUR_OPTIONS.TRAVEL_INSURANCE);
             }
 
             const promo = parsePromo(promoValue);
