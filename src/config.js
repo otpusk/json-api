@@ -17,7 +17,6 @@ export const ENDPOINTS = {
     hotel:         `${API}/tours/hotel`,
     hotels:        `${API}/tours/hotels`,
     services:      `${API}/tours/services`,
-    agencies:      `${API}/tours/agency`,
     regions:       `${API}/tours/regions`,
     suggests:      `${API}/tours/suggests`,
     dates:         `${API}/tours/dates`,

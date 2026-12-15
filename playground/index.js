@@ -23,7 +23,6 @@ const query = {
 // API.getToursNextSearch(token, query).then(console.log);
 API.getToursOffer(token, '1813077540814400').then(console.log);
 // API.getToursActual(token, '1800663620869018', 2).then(console.log);
-// API.getToursAgencies(token, { regionId:2, hotelId:'82231', offerId:'1970598340947050' }).then(console.log);
 // API.cacheValidate(token)
 //     .then(() => API.getToursHotel(token, 7976))
 // API.getToursHotels(token, 34, 899, { center: {lat: 35.31631, lng: 25.38968}, radius: 1}).then(console.log);

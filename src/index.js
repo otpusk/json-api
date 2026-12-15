@@ -13,7 +13,6 @@ export { getToursOffer } from './methods/toursOffer';
 export { getToursActual } from './methods/toursActual';
 export { getToursOrder } from './methods/toursOrder';
 export { getToursRegions } from './methods/toursRegions';
-export { getToursAgencies } from './methods/toursAgencies';
 export { getToursSimilar } from './methods/toursSimilar';
 export { getCrmSimilarHotels } from './methods/crmSimilarHotels';
 export { getTurpravdaHotelInformer, getTurpravdaHotelReviews } from './methods/turpravdaInformers';
