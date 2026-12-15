@@ -107,7 +107,6 @@ const parsePortDetails = details => ({
   name: details.name,
   timezone: details.timezone
 });
-const parseFlightTime = (0, _ramda.when)((0, _ramda.is)(String), (0, _ramda.replace)(' ', 'T'));
 const parseFlights = input => {
   const {
     from: outbound = [],
@@ -118,10 +117,7 @@ const parseFlights = input => {
     return [type, (0, _ramda.map)((0, _ramda.pipe)((0, _ramda.over)((0, _ramda.lensProp)('seats'), seats => ({
       label: parseSeats(seats),
       value: seats
-    })), (0, _ramda.over)((0, _ramda.lensProp)('portFrDetails'), (0, _ramda.ifElse)(Boolean, parsePortDetails, (0, _ramda.always)(null))), (0, _ramda.over)((0, _ramda.lensProp)('portToDetails'), (0, _ramda.ifElse)(Boolean, parsePortDetails, (0, _ramda.always)(null))), (0, _ramda.over)((0, _ramda.lensProp)('luggage'), (0, _ramda.ifElse)(_ramda.isNil, (0, _ramda.always)({}), _ramda.identity)), (0, _ramda.evolve)({
-      begin: parseFlightTime,
-      end: parseFlightTime
-    })), flights)];
+    })), (0, _ramda.over)((0, _ramda.lensProp)('portFrDetails'), (0, _ramda.ifElse)(Boolean, parsePortDetails, (0, _ramda.always)(null))), (0, _ramda.over)((0, _ramda.lensProp)('portToDetails'), (0, _ramda.ifElse)(Boolean, parsePortDetails, (0, _ramda.always)(null))), (0, _ramda.over)((0, _ramda.lensProp)('luggage'), (0, _ramda.ifElse)(_ramda.isNil, (0, _ramda.always)({}), _ramda.identity))), flights)];
   }), _ramda.fromPairs), {
     outbound,
     inbound

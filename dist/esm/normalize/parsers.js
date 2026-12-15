@@ -1,5 +1,5 @@
 import { Map, mergeWith } from 'immutable';
-import { always, call, fromPairs, ifElse, lensProp, over, map, pipe, toPairs, when, isEmpty, applySpec, prop, split, filter, head, trim, tail, all, startsWith, slice, join, isNil, identity, propOr, is, evolve, replace } from 'ramda';
+import { always, call, fromPairs, ifElse, lensProp, over, map, pipe, toPairs, when, isEmpty, applySpec, prop, split, filter, head, trim, tail, all, startsWith, slice, join, isNil, identity, propOr, is } from 'ramda';
 import { mergeDefinedObjectValues } from '../fn';
 export const parsePrice = input => {
   const {
@@ -97,7 +97,6 @@ const parsePortDetails = details => ({
   name: details.name,
   timezone: details.timezone
 });
-const parseFlightTime = when(is(String), replace(' ', 'T'));
 export const parseFlights = input => {
   const {
     from: outbound = [],
@@ -108,10 +107,7 @@ export const parseFlights = input => {
     return [type, map(pipe(over(lensProp('seats'), seats => ({
       label: parseSeats(seats),
       value: seats
-    })), over(lensProp('portFrDetails'), ifElse(Boolean, parsePortDetails, always(null))), over(lensProp('portToDetails'), ifElse(Boolean, parsePortDetails, always(null))), over(lensProp('luggage'), ifElse(isNil, always({}), identity)), evolve({
-      begin: parseFlightTime,
-      end: parseFlightTime
-    })), flights)];
+    })), over(lensProp('portFrDetails'), ifElse(Boolean, parsePortDetails, always(null))), over(lensProp('portToDetails'), ifElse(Boolean, parsePortDetails, always(null))), over(lensProp('luggage'), ifElse(isNil, always({}), identity))), flights)];
   }), fromPairs), {
     outbound,
     inbound
