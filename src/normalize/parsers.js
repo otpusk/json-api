@@ -24,7 +24,9 @@ import {
     join,
     isNil,
     identity, propOr,
-    is
+    is,
+    evolve,
+    replace
 } from 'ramda';
 
 import { mergeDefinedObjectValues } from '../fn';
@@ -105,6 +107,8 @@ const parsePortDetails = (details) => ({
     timezone: details.timezone,
 });
 
+const parseFlightTime = when(is(String), replace(' ', 'T'));
+
 export const parseFlights = (input) => {
     const { from: outbound = [], to: inbound = []} = input;
 
@@ -130,7 +134,8 @@ export const parseFlights = (input) => {
                         over(
                             lensProp('luggage'),
                             ifElse(isNil, always({}), identity)
-                        )
+                        ),
+                        evolve({ begin: parseFlightTime, end: parseFlightTime })
                     ),
                     flights
                 )
