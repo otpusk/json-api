@@ -100,8 +100,12 @@ const offerSchema = exports.offerSchema = new _normalizr.schema.Entity('offer', 
         [currency]: oldPriceCurrency
       } : undefined,
       priceByOperator: {
-        [currency]: priceOperator,
-        [currencyLocal]: priceOperatorLocal
+        ...(priceOperator && {
+          [currency]: priceOperator
+        }),
+        ...(priceOperatorLocal && {
+          [currencyLocal]: priceOperatorLocal
+        })
       },
       currency,
       currencyLocal,

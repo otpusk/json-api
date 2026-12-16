@@ -94,8 +94,12 @@ export const offerSchema = new schema.Entity('offer', {}, {
         [currency]: oldPriceCurrency
       } : undefined,
       priceByOperator: {
-        [currency]: priceOperator,
-        [currencyLocal]: priceOperatorLocal
+        ...(priceOperator && {
+          [currency]: priceOperator
+        }),
+        ...(priceOperatorLocal && {
+          [currencyLocal]: priceOperatorLocal
+        })
       },
       currency,
       currencyLocal,
