@@ -150,54 +150,6 @@ export const parseOSQueryString = (hash) => {
         );
 };
 
-/**
- * Create otpusk click ad url
- *
- * @param {String} regionId region id
- * @param {Object} agency advertisement
- * @param {Object} hotel hotel
- * @param {Object} offer offer
- * @param {Object} tourists tourists
- *
- * @return {string} url
- */
-export const createOtpuskClickUrl = (regionId, agency, hotel, offer, tourists) => {
-    const currency = 'usd' in offer.price ? 'usd' : 'eur';
-    const query = {
-        a:  offer.room.name,
-        c:  hotel.country.name,
-        ci: hotel.country.id,
-        d:  offer.room.type,
-        f:  `${hotel.stars}*`,
-        g:  offer.departure,
-        gi: offer.departure,
-        l:  offer.days,
-        n:  hotel.name,
-        ni: hotel.id,
-        oi: offer.operator,
-        p:  offer.food,
-        pv: offer.price[currency],
-        q:  offer.date,
-        r:  tourists,
-        ti: hotel.city.id,
-        w:  currency,
-        y:  offer.transport,
-    };
-
-    const params = {
-        c:  hotel.country.id,
-        d:  JSON.stringify(query),
-        i:  agency.adGroupId,
-        n:  agency.clickId,
-        o:  offer.operator,
-        r:  regionId,
-        t:  offer.id,
-        tr: offer.tourId,
-    };
-
-    return `/go/${hotel.id}_${agency.adId}?${convertObjectToUrlFormData(params)}`;
-};
-
 export const getNounForCommonNumerals = (number, noun) => {
     let nouns = [];
 
